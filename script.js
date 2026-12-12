@@ -1,54 +1,74 @@
 
-let voixAnna = null;
-let animationBouche = null;
-
-function parler() {
-  const message = document.getElementById("message").value.trim();
-  const statut = document.getElementById("statut");
-  const bouche = document.getElementById("bouche");
-
-  if (!message) {
-    statut.textContent = "Écris un message à Anna.";
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  voixAnna = new SpeechSynthesisUtterance(message);
-  voixAnna.lang = "fr-FR";
-  voixAnna.rate = 0.9;
-
-  voixAnna.onstart = () => {
-    statut.textContent = "Anna est en train de parler ❤️";
-    bouche.classList.add("parle");
-    animationBouche = setInterval(() => {
-      bouche.style.height =
-        (8 + Math.random() * 22) + "px";
-    }, 100);
-  };
-
-  voixAnna.onend = () => {
-    arreter();
-    statut.textContent = "Anna a terminé ❤️";
-  };
-
-  voixAnna.onerror = () => {
-    arreter();
-    statut.textContent = "Erreur de voix.";
-  };
-
-  window.speechSynthesis.speak(voixAnna);
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101525;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
-function arreter() {
-  window.speechSynthesis.cancel();
+.app {
+  text-align: center;
+  padding: 25px;
+  width: 85%;
+  max-width: 400px;
+  background: #1c263b;
+  border-radius: 20px;
+}
 
-  if (animationBouche) {
-    clearInterval(animationBouche);
-    animationBouche = null;
-  }
+h1 {
+  color: #65b8ff;
+}
 
-  const bouche = document.getElementById("bouche");
-  bouche.classList.remove("parle");
-  bouche.style.height = "8px";
+.avatar {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 20px auto;
+  animation: tete 5s ease-in-out infinite;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bouche {
+  position: absolute;
+  width: 24px;
+  height: 8px;
+  background: #6b1825;
+  border-radius: 50%;
+  left: 50%;
+  top: 67%;
+  transform: translateX(-50%);
+  transition: height 0.1s;
+}
+
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 15px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 5px;
+  background: #168cff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+@keyframes tete {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(1deg); }
+  75% { transform: translateY(2px) rotate(-1deg); }
 }
