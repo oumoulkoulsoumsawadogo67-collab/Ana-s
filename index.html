@@ -2,45 +2,30 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anna AI</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anna AI - Appel vidéo</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <main class="app">
+    <h1>Anna AI</h1>
 
-    <main class="app">
+    <div class="avatar">
+      <img id="anna" src="Anna.JPG" alt="Anna">
+      <div id="bouche" class="bouche"></div>
+    </div>
 
-        <h1>Anna AI</h1>
+    <p id="statut">Anna est prête à discuter ❤️</p>
 
-        <div class="avatar">
-            <img
-                id="anna"
-                src="anna.JPG"
-                alt="Avatar Anna"
-                onload="document.getElementById('etat-photo').textContent='✅ Photo trouvée et chargée !';"
-                onerror="document.getElementById('etat-photo').textContent='❌ Photo introuvable ou erreur de chargement.';"
-            >
-        </div>
+    <input id="message" type="text"
+      placeholder="Écris un message à Anna...">
 
-        <p id="etat-photo">
-            🔄 Vérification de la photo...
-        </p>
+    <button onclick="parler()">Parler avec Anna</button>
 
-        <p>Bonjour ! Je suis Anna.</p>
+    <button onclick="arreter()">Arrêter la voix</button>
+  </main>
 
-        <input
-            id="message"
-            type="text"
-            placeholder="Écris un message..."
-        >
-
-        <button onclick="parler()">Envoyer</button>
-
-    </main>
-
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
