@@ -7,21 +7,40 @@
     <title>Anna AI</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
     <main class="app">
+
         <h1>Anna AI</h1>
 
         <div class="avatar">
-            <img id="anna" src="Anna.JPG" alt="Avatar Anna">
+            <img
+                id="anna"
+                src="Anna.JPG"
+                alt="Avatar Anna"
+                onload="document.getElementById('etat-photo').textContent='✅ Photo trouvée et chargée !';"
+                onerror="document.getElementById('etat-photo').textContent='❌ Photo introuvable ou erreur de chargement.';"
+            >
         </div>
+
+        <p id="etat-photo">
+            🔄 Vérification de la photo...
+        </p>
 
         <p>Bonjour ! Je suis Anna.</p>
 
-        <input id="message" placeholder="Écris un message...">
+        <input
+            id="message"
+            type="text"
+            placeholder="Écris un message..."
+        >
 
         <button onclick="parler()">Envoyer</button>
+
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
